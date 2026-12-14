@@ -21,13 +21,9 @@ To remind myself how it works in future:
 
 ## Local development
 
-- create a venv, activate it, install requirements
+- install [uv](https://docs.astral.sh/uv/), then install Python and dependencies into `.venv`
 
-    ```shell
-    python -m venv .env
-    . .env/bin/activate
-    pip install -r infodump_tools/requirements.txt
-    ```
+- run `uv sync`
 
 - install Node (perhaps using nvm)
 
@@ -37,12 +33,12 @@ To remind myself how it works in future:
 
 - optionally, set `INFODUMP_USER_AGENT` environment variable to a string that identifies you (User-Agent header is set when downloading large Infodump files)
 
-- run `python -m infodump_tools.download --dev infodump src/data/data.json`
+- run `uv run python -m infodump_tools.download --dev infodump src/data/data.json`
   - this downloads Infodump files to the `infodump` directory and outputs stats to `src/data/data.json`. with the `-d|--dev` flag, we always regenerate the json, even if there is no new Infodump
   - we format the json with Prettier, for more readable diffs. `infodump_tools.download` calls `pnpx prettier`.
 
 ## Notebooks
 
-- Jupyter notebooks (in `notebooks/`) are an easy way of developing and testing Polars expressions. They are not used to generate the live site. Install Jupyter kernel requirements from `notebooks/requirements.txt`.
+- Jupyter notebooks (in `notebooks/`) are an easy way of developing and testing Polars expressions. They are not used to generate the live site. Install Jupyter kernel requirements with `uv sync --group notebooks`.
 
-- notebooks should have output and metadata stripped before committing. To set this up, run `nbstripout --install --python notebooks/.env-notebook/bin/python3`. `.git-config-copy` is a copy of a working `.git/config`.
+- notebooks should have output and metadata stripped before committing. To set this up, run `uv run nbstripout --install --python .venv/bin/python3`. `.git-config-copy` is a copy of a working `.git/config`.

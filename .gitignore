@@ -10,6 +10,7 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 .env-*
+.venv
 __pycache__
 
 /infodump

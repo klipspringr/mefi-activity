@@ -1,0 +1,19 @@
+[project]
+name = "mefi-activity"
+version = "0.1.0"
+description = "MetaFilter activity stats"
+requires-python = ">=3.13"
+dependencies = ["polars==1.44.2"]
+
+[dependency-groups]
+notebooks = [
+    "altair>=5.4.0",
+    "ipykernel",
+    "jupyterlab",
+    "nbstripout",
+    "pandas",
+    "pyarrow",
+]
+
+[tool.uv]
+package = false

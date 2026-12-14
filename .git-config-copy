@@ -11,8 +11,10 @@
 	merge = refs/heads/main
 	vscode-merge-base = origin/main
 [filter "nbstripout"]
-	clean = \"notebooks/.env-notebook/bin/python3\" -m nbstripout
+	clean = \".venv/bin/python3\" -m nbstripout
 	smudge = cat
 	required = true
 [diff "ipynb"]
-	textconv = \"notebooks/.env-notebook/bin/python3\" -m nbstripout -t
+	textconv = \".venv/bin/python3\" -m nbstripout -t
+[branch "dev"]
+	vscode-merge-base = origin/main
